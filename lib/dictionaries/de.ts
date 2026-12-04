@@ -88,8 +88,8 @@ export type Dictionary = {
       closedDayMessage: string;
       holidayClosedMessage: string;
       dateRangeError: string;
-      moreThanSix: string;
-      moreThanSixMessage: string;
+      largePartyLabel: string;
+      largePartyMessage: string;
       callCafe: string;
       durationNotice: string;
       fullName: string;
@@ -270,8 +270,8 @@ export const de: Dictionary = {
       closedDayMessage: "Leider haben wir montags geschlossen. Bitte wähle einen anderen Tag für deinen Besuch aus.",
       holidayClosedMessage: "Während unserer Winterpause bleibt das Café an diesem Tag geschlossen. Bitte wähle einen anderen Tag für deinen Besuch aus.",
       dateRangeError: "Bitte wähle ein Datum innerhalb der nächsten sechs Monate.",
-      moreThanSix: "Mehr als 6 Personen?",
-      moreThanSixMessage: "Für größere Gruppen ruf uns bitte direkt an.",
+      largePartyLabel: "Mehr als 10 Personen?",
+      largePartyMessage: "Für größere Gruppen ruf uns bitte direkt an.",
       callCafe: "Café anrufen",
       durationNotice: "Dein Tisch ist für 1 Stunde und 30 Minuten reserviert.",
       fullName: "Vollständiger Name",
@@ -356,3 +356,4 @@ export const de: Dictionary = {
     ],
   },
 };
+

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BOOKING_CONFIG } from "@/lib/booking-config";
 import { getAvailability } from "@/lib/supabase/reservation-engine";
 
 export async function GET(request: Request) {
@@ -6,7 +7,7 @@ export async function GET(request: Request) {
   const date = searchParams.get("date") ?? "";
   const guests = Number(searchParams.get("guests") ?? "2");
 
-  if (!Number.isInteger(guests) || guests < 1 || guests > 6) {
+  if (!Number.isInteger(guests) || guests < BOOKING_CONFIG.minGuests || guests > BOOKING_CONFIG.maxGuests) {
     return NextResponse.json({ error: "Invalid guest count." }, { status: 400 });
   }
 
@@ -25,3 +26,4 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Availability lookup failed.", code }, { status: 500 });
   }
 }
+

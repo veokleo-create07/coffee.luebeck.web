@@ -12,7 +12,7 @@ export const BOOKING_CONFIG = {
     "2027-01-01",
   ],
   minGuests: 1,
-  maxGuests: 6,
+  maxGuests: 10,
   firstTime: "09:00",
   lastTime: "16:30",
   intervalMinutes: 30,
@@ -22,3 +22,4 @@ export const BOOKING_CONFIG = {
 export function isHolidayClosureDate(date: string) {
   return (BOOKING_CONFIG.holidayClosures as readonly string[]).includes(date);
 }
+

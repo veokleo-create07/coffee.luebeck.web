@@ -103,8 +103,8 @@ export const en: Dictionary = {
       closedDayMessage: "We're sorry, we're closed on Mondays. Please select another day for your visit.",
       holidayClosedMessage: "The café is closed on this date for our winter break. Please select another day for your visit.",
       dateRangeError: "Please choose a date within the next six months.",
-      moreThanSix: "More than 6 guests?",
-      moreThanSixMessage: "For larger groups, please call the café directly.",
+      largePartyLabel: "More than 10 guests?",
+      largePartyMessage: "For larger groups, please call the café directly.",
       callCafe: "Call the Café",
       durationNotice: "Your table is reserved for 1 hour and 30 minutes.",
       fullName: "Full name",
@@ -189,3 +189,4 @@ export const en: Dictionary = {
     ],
   },
 };
+

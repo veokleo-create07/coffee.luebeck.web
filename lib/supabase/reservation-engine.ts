@@ -159,8 +159,9 @@ export type ReservationInput = {
 export function validateReservationInput(input: ReservationInput) {
   if (!input.customerName.trim() || input.customerName.trim().length > 160) return "customer_name";
   if (!/^\S+@\S+\.\S+$/.test(input.customerEmail.trim()) || input.customerEmail.trim().length > 320) return "customer_email";
-  if (!Number.isInteger(input.guestCount) || input.guestCount < 1 || input.guestCount > 6) return "guest_count";
+  if (!Number.isInteger(input.guestCount) || input.guestCount < BOOKING_CONFIG.minGuests || input.guestCount > BOOKING_CONFIG.maxGuests) return "guest_count";
   if (!dateIsValid(input.date) || !/^\d{2}:\d{2}$/.test(input.time)) return "date_or_time";
   if (input.specialRequests && input.specialRequests.length > 2000) return "special_requests";
   return null;
 }
+
