@@ -10,7 +10,7 @@ import { SEO_ROUTES } from "@/lib/seo";
 import { BOOKING_CONFIG, isHolidayClosureDate } from "@/lib/booking-config";
 import { SiteHeader } from "./site-header";
 
-type ReservationPageProps = { locale: Locale; dictionary: Dictionary };
+type ReservationPageProps = { locale: Locale; dictionary: Dictionary; maxGuests: number };
 type Step = 1 | 2;
 type VisitStep = 1 | 2 | 3;
 type ReservationStatus = "pending" | "confirmed";
@@ -85,7 +85,7 @@ function calendarDays(month: string) {
   return [...Array(firstDayMondayIndex).fill(null), ...days];
 }
 
-export function ReservationPage({ locale, dictionary }: ReservationPageProps) {
+export function ReservationPage({ locale, dictionary, maxGuests }: ReservationPageProps) {
   const copy = dictionary.reservation.booking;
   const homeHref = locale === "de" ? "/" : "/en";
   const [step, setStep] = useState<Step>(1);
@@ -373,13 +373,13 @@ export function ReservationPage({ locale, dictionary }: ReservationPageProps) {
                           <UserRound size={21} strokeWidth={1.6} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-espresso" aria-hidden="true" />
                           <label htmlFor="guest-count" className="pointer-events-none absolute left-12 top-2.5 z-10 text-[0.68rem] font-medium text-espresso-soft">{copy.guestsLabel}</label>
                           <select id="guest-count" value={form.guests} onChange={(event) => { setAvailability(null); if (!isCompactFlow) setVisitStep(1); setForm((current) => ({ ...current, guests: Number(event.target.value), time: "" })); }} className="min-h-[4.5rem] w-full appearance-none rounded-[1rem] border border-espresso/15 bg-[#fbf9f5] pb-1 pl-12 pr-10 pt-5 text-base font-medium text-espresso outline-none transition-[border-color,background-color,box-shadow] hover:border-espresso/25 focus:border-espresso/40 focus:ring-2 focus:ring-espresso/8 lg:text-[0.94rem]">
-                            {Array.from({ length: BOOKING_CONFIG.maxGuests }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1} {copy.guestsSuffix}</option>)}
+                            {Array.from({ length: maxGuests }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1} {copy.guestsSuffix}</option>)}
                           </select>
                           <ChevronDown size={18} strokeWidth={1.6} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-espresso" aria-hidden="true" />
                         </div>
                       </div>
                       {!isClosedDay && (!isCompactFlow || visitStep === 2) && <div className="mt-1 sm:col-span-2">
-                        <button type="button" onClick={() => setShowLargePartyInfo((current) => !current)} className="text-sm text-espresso underline decoration-espresso/30 underline-offset-4 transition-colors hover:decoration-espresso">{copy.largePartyLabel}</button>
+                        <button type="button" onClick={() => setShowLargePartyInfo((current) => !current)} className="text-sm text-espresso underline decoration-espresso/30 underline-offset-4 transition-colors hover:decoration-espresso">{copy.largePartyLabel.replace("{maxGuests}", String(maxGuests))}</button>
                         {showLargePartyInfo && <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-espresso-soft"><span>{copy.largePartyMessage}</span><a href={dictionary.location.phoneHref} className="site-button site-button-secondary min-h-11 gap-2 px-4" aria-label={`${copy.callCafe}: ${dictionary.location.phoneLabel}`}><Phone size={15} strokeWidth={1.5} aria-hidden="true" />{copy.callCafe}</a></div>}
                       </div>}
                     </div>

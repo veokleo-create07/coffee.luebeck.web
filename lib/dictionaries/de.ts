@@ -270,7 +270,7 @@ export const de: Dictionary = {
       closedDayMessage: "Leider haben wir montags geschlossen. Bitte wähle einen anderen Tag für deinen Besuch aus.",
       holidayClosedMessage: "Während unserer Winterpause bleibt das Café an diesem Tag geschlossen. Bitte wähle einen anderen Tag für deinen Besuch aus.",
       dateRangeError: "Bitte wähle ein Datum innerhalb der nächsten sechs Monate.",
-      largePartyLabel: "Mehr als 10 Personen?",
+      largePartyLabel: "Mehr als {maxGuests} Personen?",
       largePartyMessage: "Für größere Gruppen ruf uns bitte direkt an.",
       callCafe: "Café anrufen",
       durationNotice: "Dein Tisch ist für 1 Stunde und 30 Minuten reserviert.",
