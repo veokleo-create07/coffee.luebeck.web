@@ -14,7 +14,7 @@ export type Database = {
           ends_at: string;
           special_requests: string | null;
           management_token_hash: string | null;
-          status: "pending" | "confirmed" | "cancelled" | "completed";
+          status: "pending" | "confirmed" | "arrived" | "cancelled" | "completed" | "no_show";
           language: "de" | "en";
           created_at: string;
           updated_at: string;
@@ -29,7 +29,7 @@ export type Database = {
           ends_at: string;
           special_requests?: string | null;
           management_token_hash?: string | null;
-          status?: "pending" | "confirmed" | "cancelled" | "completed";
+          status?: "pending" | "confirmed" | "arrived" | "cancelled" | "completed" | "no_show";
           language?: "de" | "en";
           created_at?: string;
           updated_at?: string;

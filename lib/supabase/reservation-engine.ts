@@ -121,7 +121,7 @@ export async function getAvailability(date: string, guests: number): Promise<Ava
   const { data: reservations, error: reservationsError } = await context.client
     .from("reservations")
     .select("starts_at,ends_at,guest_count")
-    .in("status", ["pending", "confirmed"])
+    .in("status", ["pending", "confirmed", "arrived"])
     .lt("starts_at", windowEnd)
     .gt("ends_at", windowStart);
   if (reservationsError) throw new Error(reservationsError.message);
