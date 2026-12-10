@@ -105,7 +105,11 @@ export async function getAvailability(date: string, guests: number): Promise<Ava
   const first = timeToMinutes(settings.first_reservation_time);
   const last = timeToMinutes(settings.last_reservation_time);
   const openingTime = timeToMinutes(exception?.opens_at ?? hours.opens_at ?? settings.first_reservation_time);
-  const closingTime = timeToMinutes(exception?.closes_at ?? hours.closes_at ?? settings.last_reservation_time);
+  const regularClosingTime = timeToMinutes(exception?.closes_at ?? hours.closes_at ?? settings.last_reservation_time);
+  const earlyClose = BOOKING_CONFIG.holidayEarlyClose;
+  const closingTime = date === earlyClose.date
+    ? Math.min(regularClosingTime, timeToMinutes(earlyClose.time))
+    : regularClosingTime;
   const slotTimes = Array.from({ length: Math.floor((last - first) / settings.booking_interval_minutes) + 1 }, (_, index) => formatTime(first + index * settings.booking_interval_minutes))
     .filter((time) => timeToMinutes(time) >= openingTime && timeToMinutes(time) + settings.reservation_duration_minutes <= closingTime);
   const now = Date.now();

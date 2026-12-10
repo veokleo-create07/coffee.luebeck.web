@@ -3,8 +3,9 @@ import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendReservationConfirmationEmail } from "@/lib/email/send-reservation-confirmation";
 import { createReservationManagementToken, reservationManagementUrl } from "@/lib/reservations/management-token";
 import { sendStaffBookingNotification } from "@/lib/notifications/send-staff-booking";
-import { localDateTimeToUtc, validateReservationInput, type ReservationInput } from "@/lib/supabase/reservation-engine";
-import { isHolidayClosureDate } from "@/lib/booking-config";
+import { localDateTimeToUtc, timeToMinutes, validateReservationInput, type ReservationInput } from "@/lib/supabase/reservation-engine";
+import { getBookingSettings } from "@/lib/supabase/booking-settings";
+import { BOOKING_CONFIG, isHolidayClosureDate } from "@/lib/booking-config";
 
 export async function POST(request: Request) {
   let body: Partial<ReservationInput> & { privacyAccepted?: unknown };
@@ -32,6 +33,14 @@ export async function POST(request: Request) {
   if (isHolidayClosureDate(input.date)) return NextResponse.json({ error: "unavailable" }, { status: 409 });
 
   try {
+    const earlyClose = BOOKING_CONFIG.holidayEarlyClose;
+    if (input.date === earlyClose.date) {
+      const { reservation_duration_minutes: duration } = await getBookingSettings();
+      if (timeToMinutes(input.time) + duration > timeToMinutes(earlyClose.time)) {
+        return NextResponse.json({ error: "unavailable" }, { status: 409 });
+      }
+    }
+
     const client = createSupabaseAdminClient();
     const { data, error } = await client.rpc("create_reservation_atomic", {
       p_customer_name: input.customerName.trim(),
@@ -106,3 +115,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "server" }, { status: 500 });
   }
 }
+
